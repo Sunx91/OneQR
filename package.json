@@ -1,7 +1,13 @@
 {
   "name": "oneqr",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "OneQR - A professional, privacy-first, no-login QR code generator built with Next.js.",
   "private": true,
+  "license": "MIT",
+  "author": "OneQR Team",
+  "engines": {
+    "node": ">=18.17.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
