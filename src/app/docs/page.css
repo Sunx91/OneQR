@@ -17,7 +17,7 @@
 .docs-sidebar h3 {
   font-size: 0.875rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--text-main);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 16px;
@@ -34,14 +34,14 @@
 
 .docs-sidebar a {
   text-decoration: none;
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 1rem;
   font-weight: 500;
   transition: color 0.15s;
 }
 
 .docs-sidebar a:hover, .docs-sidebar a.active {
-  color: #5b4dff;
+  color: var(--primary-color);
 }
 
 .docs-content {
@@ -52,14 +52,14 @@
 .docs-content h1 {
   font-size: 3rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--text-main);
   margin-bottom: 24px;
   line-height: 1.2;
 }
 
 .docs-content p.lead {
   font-size: 1.25rem;
-  color: #6b7280;
+  color: var(--text-muted);
   margin-bottom: 48px;
   line-height: 1.6;
 }
@@ -67,24 +67,24 @@
 .docs-content h2 {
   font-size: 2rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--text-main);
   margin-top: 64px;
   margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .docs-content h3 {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #111827;
+  color: var(--text-main);
   margin-top: 32px;
   margin-bottom: 16px;
 }
 
 .docs-content p {
   font-size: 1rem;
-  color: #374151;
+  color: var(--text-main);
   margin-bottom: 16px;
   line-height: 1.7;
 }
@@ -92,7 +92,7 @@
 .docs-content ul {
   padding-left: 24px;
   margin-bottom: 24px;
-  color: #374151;
+  color: var(--text-main);
 }
 
 .docs-content li {
@@ -112,8 +112,8 @@
 }
 
 .note-box {
-  background: rgba(91, 77, 255, 0.05);
-  border-left: 4px solid #5b4dff;
+  background: var(--control-bg);
+  border-left: 4px solid var(--primary-color);
   padding: 16px 24px;
   border-radius: 0 8px 8px 0;
   margin: 32px 0;
@@ -121,7 +121,7 @@
 
 .note-box p {
   margin: 0;
-  color: #111827;
+  color: var(--text-main);
 }
 
 /* Mobile Responsive */

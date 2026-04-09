@@ -1,10 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import NextLink from 'next/link';
+import { PageShell } from '@/components/layout/PageShell';
 import type QRCodeStylingType from 'qr-code-styling';
 import {
-  QrCode,
   Link,
   Wifi,
   Contact,
@@ -20,14 +19,7 @@ import {
   Shield,
   PenTool,
   RefreshCcwDot,
-  Globe,
-  Mail,
-  Lock,
-  User,
-  Briefcase,
-  Phone,
-  Sun,
-  Moon
+  Lock
 } from 'lucide-react';
 
 export default function Home() {
@@ -51,27 +43,9 @@ export default function Home() {
   const [resolution, setResolution] = useState(1024);
   const [format, setFormat] = useState<'png' | 'svg' | 'pdf'>('png');
   const [logo, setLogo] = useState<string | null>(null);
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
-
-  const qrRef = useRef<HTMLDivElement>(null);
+      const qrRef = useRef<HTMLDivElement>(null);
   const qrCode = useRef<QRCodeStylingType | null>(null);
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null;
-    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const initialTheme = savedTheme || systemTheme;
-    setTheme(initialTheme);
-    document.documentElement.setAttribute('data-theme', initialTheme);
-  }, []);
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-  };
-
-  useEffect(() => {
+    useEffect(() => {
     let data = '';
     if (activeTab === 'url') {
       data = urlInput || 'https://example.com';
@@ -90,13 +64,12 @@ export default function Home() {
       qrCode.current = new QRCodeStyling({
         width: 250,
         height: 250,
-        data: qrData,
+        data: 'https://your-architectural-site.com',
         margin: 10,
         qrOptions: { typeNumber: 0, mode: 'Byte', errorCorrectionLevel: 'Q' },
         imageOptions: { hideBackgroundDots: true, imageSize: 0.4, margin: 5 },
-        dotsOptions: { type: dotType, color: fgColor },
-        backgroundOptions: { color: bgColor },
-        image: logo || undefined
+        dotsOptions: { type: 'square', color: '#000000' },
+        backgroundOptions: { color: '#ffffff' },
       });
 
       if (qrRef.current) {
@@ -118,9 +91,9 @@ export default function Home() {
 
   const handleDownload = () => {
     if (!qrCode.current) return;
-    const dlFormat = format === 'pdf' ? 'svg' : format;
+    const dlFormat: 'png' | 'svg' = format === 'pdf' ? 'svg' : format;
     qrCode.current.download({
-      extension: dlFormat as any,
+      extension: dlFormat,
       name: 'oneqr-code'
     });
   };
@@ -186,40 +159,7 @@ export default function Home() {
   };
 
   return (
-    <>
-      <header>
-        <div className="logo">
-          <div className="logo-icon">
-            <QrCode size={20} />
-          </div>
-          <span className="logo-text">OneQR</span>
-        </div>
-        <nav className="nav-links">
-          <NextLink href="/" className="active">Generator</NextLink>
-          <NextLink href="/docs">Documentation</NextLink>
-        </nav>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <button 
-            onClick={toggleTheme}
-            style={{ 
-              background: 'var(--control-bg)', 
-              border: 'none', 
-              padding: '8px', 
-              borderRadius: '8px', 
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'var(--text-main)',
-              transition: 'background 0.2s'
-            }}
-            aria-label="Toggle dark mode"
-          >
-            {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
-          </button>
-        </div>
-      </header>
-
+    <PageShell variant="app">
       <main>
         <section className="hero">
           <h1>Precision Crafted <span>QRs.</span></h1>
@@ -250,7 +190,7 @@ export default function Home() {
               {activeTab === 'url' && (
                 <>
                   <div className="input-container">
-                    <AtSign size={20} color="#9ca3af" />
+                    <AtSign size={20} color="var(--text-muted)" />
                     <input
                       type="text"
                       value={urlInput}
@@ -259,9 +199,9 @@ export default function Home() {
                     />
                   </div>
                   <div className="badge-wrapper">
-                    <ShieldCheck size={14} color="#5b4dff" />
+                    <ShieldCheck size={14} color="var(--primary-color)" />
                     STATIC QR – NEVER EXPIRES
-                    <Info size={14} color="#9ca3af" style={{ marginLeft: '4px' }} />
+                    <Info size={14} color="var(--text-muted)" style={{ marginLeft: '4px' }} />
                   </div>
                 </>
               )}
@@ -269,7 +209,7 @@ export default function Home() {
               {activeTab === 'wifi' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   <div className="input-container">
-                    <Wifi size={20} color="#9ca3af" />
+                    <Wifi size={20} color="var(--text-muted)" />
                     <input
                       type="text"
                       value={wifiSsid}
@@ -278,7 +218,7 @@ export default function Home() {
                     />
                   </div>
                   <div className="input-container">
-                    <Lock size={20} color="#9ca3af" />
+                    <Lock size={20} color="var(--text-muted)" />
                     <input
                       type="text"
                       value={wifiPassword}
@@ -288,7 +228,7 @@ export default function Home() {
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                     <div className="input-container" style={{ padding: '12px 16px' }}>
-                      <Shield size={20} color="#9ca3af" style={{ flexShrink: 0 }} />
+                      <Shield size={20} color="var(--text-muted)" style={{ flexShrink: 0 }} />
                       <select
                         style={{ background: 'transparent', outline: 'none', border: 'none', flexGrow: 1, color: "inherit", fontSize: "0.875rem", fontFamily: 'inherit', fontWeight: 500, cursor: 'pointer' }}
                         value={wifiEncryption}
@@ -305,16 +245,16 @@ export default function Home() {
                           type="checkbox"
                           checked={wifiHidden}
                           onChange={(e) => setWifiHidden(e.target.checked)}
-                          style={{ accentColor: '#5b4dff', width: '16px', height: '16px', cursor: 'pointer' }}
+                          style={{ accentColor: 'var(--primary-color)', width: '16px', height: '16px', cursor: 'pointer' }}
                         />
-                        <span style={{ fontSize: '0.875rem', fontWeight: 500 }}>Hidden Network</span>
+                        <span style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--text-main)' }}>Hidden Network</span>
                       </label>
                     </div>
                   </div>
                   <div className="badge-wrapper">
-                    <ShieldCheck size={14} color="#5b4dff" />
+                    <ShieldCheck size={14} color="var(--primary-color)" />
                     CONNECT INSTANTLY – NO TYPING
-                    <Info size={14} color="#9ca3af" style={{ marginLeft: '4px' }} />
+                    <Info size={14} color="var(--text-muted)" style={{ marginLeft: '4px' }} />
                   </div>
                 </div>
               )}
@@ -323,52 +263,52 @@ export default function Home() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <label style={{ fontSize: '0.875rem', fontWeight: 600, color: '#374151' }}>First Name</label>
+                      <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-main)' }}>First Name</label>
                       <input
                         type="text" value={contactFirst} onChange={(e) => setContactFirst(e.target.value)}
                         placeholder="e.g. Julian"
-                        style={{ width: '100%', background: '#f3f4f6', border: '1px solid transparent', padding: '14px 16px', borderRadius: '10px', fontSize: '1rem', outline: 'none' }}
+                        style={{ width: '100%', background: 'var(--bg-color)', color: 'var(--text-main)', border: '1px solid var(--border-color)', padding: '14px 16px', borderRadius: '10px', fontSize: '1rem', outline: 'none' }}
                       />
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <label style={{ fontSize: '0.875rem', fontWeight: 600, color: '#374151' }}>Last Name</label>
+                      <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-main)' }}>Last Name</label>
                       <input
                         type="text" value={contactLast} onChange={(e) => setContactLast(e.target.value)}
                         placeholder="e.g. Mercer"
-                        style={{ width: '100%', background: '#f3f4f6', border: '1px solid transparent', padding: '14px 16px', borderRadius: '10px', fontSize: '1rem', outline: 'none' }}
+                        style={{ width: '100%', background: 'var(--bg-color)', color: 'var(--text-main)', border: '1px solid var(--border-color)', padding: '14px 16px', borderRadius: '10px', fontSize: '1rem', outline: 'none' }}
                       />
                     </div>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <label style={{ fontSize: '0.875rem', fontWeight: 600, color: '#374151' }}>Organization</label>
+                    <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-main)' }}>Organization</label>
                     <input
                       type="text" value={contactOrg} onChange={(e) => setContactOrg(e.target.value)}
                       placeholder="e.g. Architectural Precision Ltd."
-                      style={{ width: '100%', background: '#f3f4f6', border: '1px solid transparent', padding: '14px 16px', borderRadius: '10px', fontSize: '1rem', outline: 'none' }}
+                      style={{ width: '100%', background: 'var(--bg-color)', color: 'var(--text-main)', border: '1px solid var(--border-color)', padding: '14px 16px', borderRadius: '10px', fontSize: '1rem', outline: 'none' }}
                     />
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <label style={{ fontSize: '0.875rem', fontWeight: 600, color: '#374151' }}>Phone Number</label>
+                      <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-main)' }}>Phone Number</label>
                       <input
                         type="text" value={contactPhone} onChange={(e) => setContactPhone(e.target.value)}
                         placeholder="+1 (555) 000-0000"
-                        style={{ width: '100%', background: '#f3f4f6', border: '1px solid transparent', padding: '14px 16px', borderRadius: '10px', fontSize: '1rem', outline: 'none' }}
+                        style={{ width: '100%', background: 'var(--bg-color)', color: 'var(--text-main)', border: '1px solid var(--border-color)', padding: '14px 16px', borderRadius: '10px', fontSize: '1rem', outline: 'none' }}
                       />
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <label style={{ fontSize: '0.875rem', fontWeight: 600, color: '#374151' }}>Email Address</label>
+                      <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-main)' }}>Email Address</label>
                       <input
                         type="email" value={contactEmail} onChange={(e) => setContactEmail(e.target.value)}
                         placeholder="julian@example.com"
-                        style={{ width: '100%', background: '#f3f4f6', border: '1px solid transparent', padding: '14px 16px', borderRadius: '10px', fontSize: '1rem', outline: 'none' }}
+                        style={{ width: '100%', background: 'var(--bg-color)', color: 'var(--text-main)', border: '1px solid var(--border-color)', padding: '14px 16px', borderRadius: '10px', fontSize: '1rem', outline: 'none' }}
                       />
                     </div>
                   </div>
                   <div className="badge-wrapper" style={{ marginTop: '4px' }}>
-                    <ShieldCheck size={14} color="#5b4dff" />
+                    <ShieldCheck size={14} color="var(--primary-color)" />
                     vCARD FORMAT – UNIVERSAL SUPPORT
-                    <Info size={14} color="#9ca3af" style={{ marginLeft: '4px' }} />
+                    <Info size={14} color="var(--text-muted)" style={{ marginLeft: '4px' }} />
                   </div>
                 </div>
               )}
@@ -432,7 +372,7 @@ export default function Home() {
               <div className="control-group resolution-slider">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <label style={{ margin: 0 }}>RESOLUTION PRECISION</label>
-                  <span style={{ color: '#5b4dff', fontWeight: 600, fontSize: '0.875rem' }}>{resolution} px</span>
+                  <span style={{ color: 'var(--primary-color)', fontWeight: 600, fontSize: '0.875rem' }}>{resolution} px</span>
                 </div>
                 <input
                   type="range"
@@ -503,21 +443,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-
-      <footer>
-        <div className="footer-left">
-          <strong>OneQR</strong>
-          <span style={{ color: '#6b7280' }}>&copy; 2024 OneQR. Built for creators.</span>
-        </div>
-        <div className="footer-center">
-          <NextLink href="#">Privacy Policy</NextLink>
-          <NextLink href="#">Terms of Service</NextLink>
-        </div>
-        <div className="footer-right">
-          <div className="social-circle"><Globe size={16} /></div>
-          <div className="social-circle"><Mail size={16} /></div>
-        </div>
-      </footer>
-    </>
+    </PageShell>
   );
 }

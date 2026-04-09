@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import NextLink from 'next/link';
+import { PageShell } from '@/components/layout/PageShell';
 import type QRCodeStylingType from 'qr-code-styling';
 import { 
   User, 
@@ -15,9 +15,7 @@ import {
   ShieldCheck, 
   Grid, 
   Triangle, 
-  Circle,
-  Sun,
-  Moon
+  Circle
 } from 'lucide-react';
 import './page.css';
 
@@ -33,26 +31,10 @@ export default function VCardGenerator() {
   const [logo, setLogo] = useState<string | null>(null);
 
   const [qrData, setQrData] = useState('BEGIN:VCARD\nVERSION:3.0\nEND:VCARD');
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
-
-  const qrRef = useRef<HTMLDivElement>(null);
+      const qrRef = useRef<HTMLDivElement>(null);
   const qrCode = useRef<QRCodeStylingType | null>(null);
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null;
-    const initialTheme = savedTheme || 'light';
-    setTheme(initialTheme);
-  }, []);
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-  };
-
-  useEffect(() => {
-    let fn = [];
+    useEffect(() => {
+    const fn = [];
     if (firstName) fn.push(firstName);
     if (lastName) fn.push(lastName);
     const fullName = fn.join(' ');
@@ -73,13 +55,12 @@ END:VCARD`;
       qrCode.current = new QRCodeStyling({
         width: 250,
         height: 250,
-        data: qrData,
+        data: 'BEGIN:VCARD\nVERSION:3.0\nEND:VCARD',
         margin: 10,
         qrOptions: { typeNumber: 0, mode: 'Byte', errorCorrectionLevel: 'Q' },
         imageOptions: { hideBackgroundDots: true, imageSize: 0.4, margin: 5 },
-        dotsOptions: { type: dotType, color: accentColor },
+        dotsOptions: { type: 'square', color: '#5b4dff' },
         backgroundOptions: { color: '#ffffff' },
-        image: logo || undefined
       });
 
       if (qrRef.current) {
@@ -118,37 +99,7 @@ END:VCARD`;
   };
 
   return (
-    <>
-      <header style={{ background: 'transparent', backdropFilter: 'none' }}>
-        <div className="logo" style={{ color: '#111827' }}>
-          <span className="logo-text">OneQR</span>
-        </div>
-        <nav className="nav-links">
-          <NextLink href="/">Generator</NextLink>
-          <NextLink href="/docs">Documentation</NextLink>
-        </nav>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <button 
-            onClick={toggleTheme}
-            style={{ 
-              background: 'var(--control-bg)', 
-              border: 'none', 
-              padding: '8px', 
-              borderRadius: '8px', 
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'var(--text-main)',
-              transition: 'background 0.2s'
-            }}
-            aria-label="Toggle dark mode"
-          >
-            {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
-          </button>
-        </div>
-      </header>
-
+    <PageShell variant="vcard">
       <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '24px 24px 64px' }}>
         <section className="contact-hero">
           <h1>vCard Contact QR</h1>
@@ -244,12 +195,12 @@ END:VCARD`;
               </button>
 
               <div className="btn-group">
-                <button className="btn-secondary" style={{ background: '#f3f4f6' }}><Copy size={16} /> Copy Link</button>
-                <button className="btn-secondary" style={{ background: '#f3f4f6' }}><Share size={16} /> Share</button>
+                <button className="btn-secondary" style={{ background: 'var(--control-bg)', color: 'var(--text-main)' }}><Copy size={16} /> Copy Link</button>
+                <button className="btn-secondary" style={{ background: 'var(--control-bg)', color: 'var(--text-main)' }}><Share size={16} /> Share</button>
               </div>
 
               <div style={{ textAlign: 'center', marginTop: '12px' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#6b7280', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                    <History size={14} /> Static QR - Never Expires & No Scan Limits
                 </span>
               </div>
@@ -270,17 +221,6 @@ END:VCARD`;
           </div>
         </section>
       </main>
-
-      <footer style={{ borderTop: 'none', background: '#f9fafb', padding: '32px 48px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
-          <strong style={{ fontSize: '0.875rem', color: '#111827' }}>OneQR</strong>
-          <div style={{ display: 'flex', gap: '32px', fontSize: '0.875rem', color: '#6b7280' }}>
-            <a href="#" style={{ color: 'inherit', textDecoration: 'none' }}>Privacy Policy</a>
-            <a href="#" style={{ color: 'inherit', textDecoration: 'none' }}>Terms</a>
-          </div>
-          <span style={{ fontSize: '0.875rem', color: '#6b7280' }}>&copy; 2024 OneQR. Architectural Precision.</span>
-        </div>
-      </footer>
-    </>
+    </PageShell>
   );
 }

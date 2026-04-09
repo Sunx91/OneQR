@@ -5,16 +5,16 @@
   font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 12px;
-  color: #111827;
+  color: var(--text-main);
 }
 .contact-hero p {
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 1rem;
   max-width: 600px;
 }
 
 .form-card {
-  background: white;
+  background: var(--card-bg);
   border-radius: 16px;
   padding: 32px;
   margin-bottom: 24px;
@@ -44,13 +44,14 @@
   font-size: 0.875rem;
   font-weight: 600;
   margin-bottom: 8px;
-  color: #374151;
+  color: var(--text-main);
 }
 
 .form-group input {
   width: 100%;
-  background: #f3f4f6;
-  border: 1px solid transparent;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
   padding: 14px 16px;
   border-radius: 10px;
   font-size: 1rem;
@@ -58,10 +59,10 @@
   transition: border-color 0.15s;
 }
 .form-group input:focus {
-  border-color: #5b4dff;
+  border-color: var(--primary-color);
 }
 .form-group input::placeholder {
-  color: #9ca3af;
+  color: var(--text-muted);
 }
 
 .theme-options {
@@ -79,7 +80,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.05em;
-  color: #6b7280;
+  color: var(--text-muted);
   margin-bottom: 12px;
   text-transform: uppercase;
 }
@@ -112,22 +113,22 @@
   width: 40px;
   height: 40px;
   border-radius: 8px;
-  background: #f3f4f6;
+  background: var(--bg-color);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #6b7280;
+  color: var(--text-muted);
   transition: all 0.15s;
 }
 .pattern-box.active {
-  border: 1px solid #5b4dff;
-  color: #5b4dff;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
 }
 
 .btn-upload {
-  background: #f3f4f6;
-  border: none;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
   padding: 10px 16px;
   border-radius: 8px;
   display: flex;
@@ -135,9 +136,9 @@
   gap: 8px;
   font-weight: 600;
   cursor: pointer;
-  color: #374151;
+  color: var(--text-main);
 }
-.btn-upload:hover { background: #e5e7eb; }
+.btn-upload:hover { background: var(--control-bg); }
 
 .right-features {
   display: grid;
@@ -146,12 +147,12 @@
 }
 
 .small-feature-card {
-  background: white;
+  background: var(--card-bg);
   border-radius: 16px;
   padding: 24px;
 }
 .small-feature-card i {
-  color: #5b4dff;
+  color: var(--primary-color);
   margin-bottom: 12px;
   display: block;
 }
@@ -162,7 +163,7 @@
 }
 .small-feature-card p {
   font-size: 0.8125rem;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .btn-create-account {
