@@ -102,6 +102,49 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                if (typeof window === 'undefined') return;
+                var fallback = function(query) {
+                  return {
+                    matches: false,
+                    media: query || '',
+                    onchange: null,
+                    addListener: function() {},
+                    removeListener: function() {},
+                    addEventListener: function() {},
+                    removeEventListener: function() {},
+                    dispatchEvent: function() { return false; }
+                  };
+                };
+
+                var originalMatchMedia = typeof window.matchMedia === 'function'
+                  ? window.matchMedia.bind(window)
+                  : null;
+
+                window.matchMedia = function(query) {
+                  var result = originalMatchMedia ? originalMatchMedia(query) : null;
+                  if (!result) return fallback(query);
+                  if (!result.addListener && result.addEventListener) {
+                    result.addListener = function(listener) { result.addEventListener('change', listener); };
+                    result.removeListener = function(listener) { result.removeEventListener('change', listener); };
+                  }
+                  return result;
+                };
+
+                if (window.MediaQueryList && window.MediaQueryList.prototype) {
+                  var proto = window.MediaQueryList.prototype;
+                  if (!proto.addListener && proto.addEventListener) {
+                    proto.addListener = function(listener) { this.addEventListener('change', listener); };
+                    proto.removeListener = function(listener) { this.removeEventListener('change', listener); };
+                  }
+                }
+              })();
+            `,
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
