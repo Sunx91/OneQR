@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import { SeasonalSnowfall } from '@/components/SeasonalSnowfall';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
 
 const SITE_URL = 'https://oneqr.space';
@@ -152,6 +153,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           {children}
+          <SeasonalSnowfall />
         </ThemeProvider>
       </body>
     </html>
